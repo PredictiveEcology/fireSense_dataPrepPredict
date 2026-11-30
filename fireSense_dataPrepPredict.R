@@ -191,6 +191,10 @@ defineModule(sim, list(
       desc = "From `fireSense_dataPrepFit`. Only saved and replayed (`replaySave`, `replayFrom`)."),
     expectsInput("firePolys", "list", sourceURL = NA,
       desc = "Annual fire polygons, if supplied. Only saved and replayed (`replaySave`, `replayFrom`)."),
+    expectsInput("disturbancePixelsByYear", "list", sourceURL = NA,
+      desc = paste("From `fireSense_dataPrepFit`, optional: the pixels with a stand-replacing fire or harvest in",
+                   "each year (fire and harvest records the stand ages use). Replaces `firePolysForAge` and",
+                   "`historicalFireRaster` for a hindcast's `youngAge`, as in the fit.")),
     expectsInput("firePolysForAge", "list", sourceURL = NA,
       desc = paste("From `fireSense_dataPrepFit`: annual fire polygons, named `year<year>`, from before the",
                    "first fit year. A hindcast needs it or `historicalFireRaster`: the fires after the data year make a",
@@ -742,15 +746,18 @@ hindcastYoungAgeInputs <- function(sim) {
   inputs <- NULL
   if (isHindcast(sim) && any(grepl("[0-9]", names(tsds)))) {
     fireSenseUtils::stopIfNonForestCannotBeYoung(P(sim)$nonForestCanBeYoungAge)
-    if (is.null(sim$firePolysForAge) && is.null(sim$historicalFireRaster))
+    if (is.null(sim$disturbancePixelsByYear) && is.null(sim$firePolysForAge) && is.null(sim$historicalFireRaster))
       stop("fireSense_dataPrepPredict: a hindcast resolves youngAge as the fit does, from the fires after the data ",
-           "year: supply firePolysForAge or historicalFireRaster (made by fireSense_dataPrepFit)", call. = FALSE)
+           "year: supply disturbancePixelsByYear, firePolysForAge or historicalFireRaster (made by fireSense_dataPrepFit)",
+           call. = FALSE)
     el <- fireSenseUtils::dataYearElement(tsds, year, before = TRUE)
-    ## the fit's choice (fireSense_dataPrepFit allFirePixelsByYear()): the raster if there is one, else firePolysForAge
+    ## the fit's choice (fireSense_dataPrepFit allFirePixelsByYear()): disturbancePixelsByYear if there is one,
+    ## else the raster if there is one, else firePolysForAge
     inputs <- list(tsd = tsds[[el]], dataYear = as.integer(gsub("[^0-9]", "", el)), year = year,
-                   firePixels = fireSenseUtils::firePixelsByYear(firePolys = sim$firePolysForAge,
-                                                                 fireRaster = sim$historicalFireRaster,
-                                                                 template = sim$flammableRTM))
+                   firePixels = if (!is.null(sim$disturbancePixelsByYear)) sim$disturbancePixelsByYear else
+                     fireSenseUtils::firePixelsByYear(firePolys = sim$firePolysForAge,
+                                                      fireRaster = sim$historicalFireRaster,
+                                                      template = sim$flammableRTM))
   }
   mod$hindcastYoungAge <- list(year = year, inputs = inputs)
   inputs

@@ -252,6 +252,15 @@ test_that("fires are read from firePolysForAge when there is no historicalFireRa
   expect_identical(df$pixelID[df$youngAge == 1], c(1L, 3L, 9L))
 })
 
+test_that("disturbancePixelsByYear, when there is one, gives the fires and cuts in place of firePolysForAge", {
+  objs <- yearLists()
+  cell3 <- terra::as.polygons(terra::ext(2, 3, 3, 4), crs = "EPSG:3005")
+  objs$firePolysForAge <- list(year2004 = cell3)        # not used
+  objs$disturbancePixelsByYear <- list(`2004` = 4L)     # cell 4 cut or burned in 2004
+  df <- covDF(hindcast2005(objs)$fireSense_SpreadCovariates)
+  expect_identical(df$pixelID[df$youngAge == 1], c(1L, 4L, 9L))
+})
+
 test_that("a forecast keeps the youngAge of the simulated cohorts", {
   df <- covDF(forecast()$fireSense_SpreadCovariates)
   expect_true(all(df$youngAge[df$pixelID %in% c(5L, 6L)] == 1))   # cohort age 10 (+ 0 years: not aged here)
@@ -281,7 +290,7 @@ test_that("a hindcast clears fuel and land cover on young pixels as the fit does
 test_that("a hindcast with no fire data stops; the fire inputs are read once per year", {
   objs <- yearLists()
   objs$firePolysForAge <- NULL
-  expect_error(hindcast2005(objs), "firePolysForAge or historicalFireRaster")
+  expect_error(hindcast2005(objs), "disturbancePixelsByYear, firePolysForAge or historicalFireRaster")
   sim <- hindcast2005(yearLists())
   expect_identical(toyModP(sim)$hindcastYoungAge$year, 2005)
 })
