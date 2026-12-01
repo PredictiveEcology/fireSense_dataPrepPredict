@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">fireSense_dataPrepPredict</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.0.9014</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.0.9015</span>
       </span>
     </div>
 
@@ -70,9 +70,9 @@
   <div class="col-md-9 contents">
     <div class="page-header toc-ignore">
       <h1 data-toc-skip>fireSense_dataPrepPredict Manual</h1>
-            <h3 data-toc-skip class="subtitle">v.1.1.0.9014</h3>
+            <h3 data-toc-skip class="subtitle">v.1.1.0.9015</h3>
             
-            <h4 data-toc-skip class="date">Last updated: 2026-11-21</h4>
+            <h4 data-toc-skip class="date">Last updated: 2026-12-01</h4>
       
 
       <div class="hidden name"><code>fireSense_dataPrepPredict.Rmd</code></div>
@@ -452,6 +452,20 @@ list
 </td>
 <td style="text-align:left;">
 Annual fire polygons, if supplied. Only saved and replayed (<code>replaySave</code>, <code>replayFrom</code>).
+</td>
+<td style="text-align:left;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+disturbancePixelsByYear
+</td>
+<td style="text-align:left;">
+list
+</td>
+<td style="text-align:left;">
+From <code>fireSense_dataPrepFit</code>, optional: the pixels with a stand-replacing fire or harvest in each year (fire and harvest records the stand ages use). Replaces <code>firePolysForAge</code> and <code>historicalFireRaster</code> for a hindcast’s <code>youngAge</code>, as in the fit.
 </td>
 <td style="text-align:left;">
 NA
