@@ -1,6 +1,6 @@
 ---
 title: "fireSense_dataPrepPredict Manual"
-subtitle: "v.1.1.0.9015"
+subtitle: "v.1.1.0.9016"
 date: "Last updated: 2026-12-01"
 output:
   bookdown::html_document2:
@@ -156,7 +156,7 @@ Table \@ref(tab:moduleInputs-fireSense-dataPrepPredict) shows the full list of m
   <tr>
    <td style="text-align:left;"> lightningMaps </td>
    <td style="text-align:left;"> SpatRaster </td>
-   <td style="text-align:left;"> Lightning layers: lightningDays, lightningDensity, positiveCG, positiveCGdensity. Only `lightningDays` is used. Unsupplied, or declared by `fireSense_dataPrepFit` but not made (it skips its ignition prep): `fireSenseUtils::prepare_LightningData()`, as `fireSense_dataPrepFit` makes it. </td>
+   <td style="text-align:left;"> Lightning layers: lightningDays, lightningDensity, positiveCG, lightningMaxDensity. Only `lightningDays` is used. Unsupplied, or declared by `fireSense_dataPrepFit` but not made (it skips its ignition prep): `fireSenseUtils::prepare_LightningData()`, as `fireSense_dataPrepFit` makes it. </td>
    <td style="text-align:left;"> NA </td>
   </tr>
   <tr>
