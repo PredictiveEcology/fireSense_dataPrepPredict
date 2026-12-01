@@ -1,7 +1,7 @@
 ---
 title: "fireSense_dataPrepPredict Manual"
-subtitle: "v.1.1.0.9014"
-date: "Last updated: 2026-11-21"
+subtitle: "v.1.1.0.9015"
+date: "Last updated: 2026-12-01"
 output:
   bookdown::html_document2:
     toc: true
@@ -197,6 +197,12 @@ Table \@ref(tab:moduleInputs-fireSense-dataPrepPredict) shows the full list of m
    <td style="text-align:left;"> firePolys </td>
    <td style="text-align:left;"> list </td>
    <td style="text-align:left;"> Annual fire polygons, if supplied. Only saved and replayed (`replaySave`, `replayFrom`). </td>
+   <td style="text-align:left;"> NA </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbancePixelsByYear </td>
+   <td style="text-align:left;"> list </td>
+   <td style="text-align:left;"> From `fireSense_dataPrepFit`, optional: the pixels with a stand-replacing fire or harvest in each year (fire and harvest records the stand ages use). Replaces `firePolysForAge` and `historicalFireRaster` for a hindcast's `youngAge`, as in the fit. </td>
    <td style="text-align:left;"> NA </td>
   </tr>
   <tr>
