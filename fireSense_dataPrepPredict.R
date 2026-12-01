@@ -172,7 +172,7 @@ defineModule(sim, list(
         "Only used if `landcoverDT` is not supplied.")),
     expectsInput("lightningMaps", "SpatRaster", sourceURL = NA,
       desc = paste(
-        "Lightning layers: lightningDays, lightningDensity, positiveCG, positiveCGdensity.",
+        "Lightning layers: lightningDays, lightningDensity, positiveCG, lightningMaxDensity.",
         "Only `lightningDays` is used. Unsupplied, or declared by `fireSense_dataPrepFit` but not made (it",
         "skips its ignition prep): `fireSenseUtils::prepare_LightningData()`, as `fireSense_dataPrepFit` makes it.")),
     expectsInput("pixelGroupMap", "SpatRaster", sourceURL = NA,
