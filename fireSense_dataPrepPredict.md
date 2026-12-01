@@ -1,6 +1,6 @@
 ---
 title: "fireSense_dataPrepPredict Manual"
-subtitle: "v.1.1.0.9015"
+subtitle: "v.1.1.0.9016"
 date: "Last updated: 2026-12-01"
 output:
   bookdown::html_document2:
