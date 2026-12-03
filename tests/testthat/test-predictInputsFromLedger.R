@@ -31,8 +31,9 @@ ledgerSim <- function(rows, objects = toyObjects(), times = list(start = 2021, e
   sim@current <- list(moduleName = moduleName, eventType = ".inputObjects", eventTime = 2021)  # as in .inputObjects
   rec <- new.env()
   testthat::local_mocked_bindings(
-    readSpreadFitLedger = function(spreadFitFilename, cloudFolderID, domain, destinationPath, ...) {
-      rec$file <- spreadFitFilename
+    readFitLedger = function(model, filename, cloudFolderID, domain, destinationPath, doFit, ...) {
+      rec$file <- filename
+      rec$doFit <- doFit
       rows
     }, .package = "fireSenseUtils", .env = parent.frame())
   list(sim = sim, rec = rec)
@@ -41,6 +42,7 @@ ledgerSim <- function(rows, objects = toyObjects(), times = list(start = 2021, e
 test_that("the stored fits, their per-ELF inputs and climate variables come from the ledger", {
   x <- ledgerSim(toyLedgerRows())
   sim <- predictInputsFromLedger(x$sim)
+  expect_false(x$rec$doFit)                                        # a prediction run never fits
   expect_identical(as.character(sim$studyAreaWithSpreadParams$polygonID), c("9.1", "9.2"))
   expect_setequal(names(sim$sppEquivs), c("9.1", "9.2"))
   expect_length(sim$nonForestedLCCGroupsList, 2L)
@@ -77,7 +79,7 @@ test_that("a ledger without a fit for the study area stops, naming the ledger", 
 
 test_that(".inputObjects reads the ledger only when nothing supplies the stored fits", {
   read <- 0L
-  testthat::local_mocked_bindings(readSpreadFitLedger = function(...) { read <<- read + 1L; toyLedgerRows() },
+  testthat::local_mocked_bindings(readFitLedger = function(...) { read <<- read + 1L; toyLedgerRows() },
                                   .package = "fireSenseUtils")
   objs <- toyObjects()
   objs["studyAreaWithSpreadParams"] <- NULL                        # nothing supplies them

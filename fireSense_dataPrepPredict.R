@@ -21,7 +21,7 @@ defineModule(sim, list(
     "PredictiveEcology/climateData@development", # latestHistoricalYear()
     "data.table",
     "googledrive",
-    "PredictiveEcology/fireSenseUtils@development (>= 0.2.3.9186)", # 9186: elfCellLabels() (fireSenseUtils#244); 9184: addCoreFraction(), coreFractionByYear(); 9142: readSpreadFitLedger() and the other predict-only helpers (#206); fuelCovsToCoarse() hands back the static it used (#191)
+    "PredictiveEcology/fireSenseUtils@development (>= 0.2.3.9200)", # 9200: readFitLedger() (TODO set to the version its merge is bumped to); 9186: elfCellLabels() (fireSenseUtils#244); 9184: addCoreFraction(), coreFractionByYear(); 9142: readSpreadFitLedger() and the other predict-only helpers (#206); fuelCovsToCoarse() hands back the static it used (#191)
     "httr2",
     "PredictiveEcology/LandR@development",
     "PredictiveEcology/reproducible@development",
@@ -95,7 +95,8 @@ defineModule(sim, list(
     defineParameter("spreadFitFilename", "character", "latest", NA, NA,
                     paste("As in `fireSense_dataPrepFit`: the SpreadFit ledger file in `spreadFitGoogleDriveFolder`;",
                           "`\"latest\"` takes each ELF's newest fit this run can use, from any ledger file; a name (e.g. an",
-                          "experiment's) reads that file only. Read only in a run without `fireSense_dataPrepFit`.")),
+                          "experiment's) reads that file only, unless it is missing or empty: this module never fits, so it then reads",
+                          "`\"latest\"` from the production folder. Read only in a run without `fireSense_dataPrepFit`.")),
     defineParameter("spreadFitGoogleDriveFolder", "character", fireSenseUtils::spreadFitLedgerFolder(), NA, NA,
                     paste("As in `fireSense_dataPrepFit`: the Google Drive folder of the SpreadFit ledger",
                           "(`fireSenseUtils::spreadFitLedgerFolder()`). Read only in a run without `fireSense_dataPrepFit`.")),
@@ -307,7 +308,7 @@ defineModule(sim, list(
       desc = paste("With `.ELFind`: the simulated ELF's row first, then the neighbours `blendNeighbourELFs`",
                    "keeps; set by the covariate events, before `fireSense_spreadPredict` reads it. In a run",
                    "without `fireSense_dataPrepFit` (prediction only), `.inputObjects` reads it from the SpreadFit",
-                   "ledger first: the rows whose polygons intersect `studyArea` (`fireSenseUtils::readSpreadFitLedger()`)."))
+                   "ledger first: the rows whose polygons intersect `studyArea` (`fireSenseUtils::readFitLedger()`)."))
   )
 ))
 
@@ -1250,8 +1251,8 @@ predictInputsFromLedger <- function(sim) {
   sa <- sim$studyArea
   if (inherits(sa, "SpatVector")) sa <- sf::st_as_sf(sa)
   ## the escape definition is not checked here (this module has none); fireSense_burn checks it against the fit's
-  rows <- fireSenseUtils::readSpreadFitLedger(P(sim)$spreadFitFilename, P(sim)$spreadFitGoogleDriveFolder,
-                                              domain = sa, destinationPath = inputPath(sim))
+  rows <- fireSenseUtils::readFitLedger("spread", P(sim)$spreadFitFilename, P(sim)$spreadFitGoogleDriveFolder,
+                                        domain = sa, destinationPath = inputPath(sim), doFit = FALSE)
   if (!NROW(rows))
     stop("fireSense_dataPrepPredict: the SpreadFit ledger (spreadFitFilename \"", P(sim)$spreadFitFilename,
          "\") has no stored fit for this study area, so there is nothing to predict from. Name a ledger file ",

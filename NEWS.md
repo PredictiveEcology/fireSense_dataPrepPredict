@@ -1,5 +1,7 @@
 # fireSense_dataPrepPredict (development version)
 
+* A prediction run reads its stored spread fits with `fireSenseUtils::readFitLedger("spread", ..., doFit = FALSE)`: when the ledger file named by `spreadFitFilename` is missing or empty (a hindcast with no ledger of its own), it reads the newest production fits (`"latest"`) instead of stopping. Needs fireSenseUtils with `readFitLedger()` (Depends-on PredictiveEcology/fireSenseUtils, number below); the `reqdPkgs` floor is to be set when it is bumped.
+
 * A hindcast's `youngAge` takes the fires (and cuts) after the data year from `disturbancePixelsByYear` when `fireSense_dataPrepFit` made one (Biomass_borealDataPrep `ageDisturbanceSources = "all"`), as the fit does; otherwise from `historicalFireRaster` or `firePolysForAge`, as before.
 
 * `ELFlabels()` reads the ELF of each cell with `fireSenseUtils::elfCellLabels()`, the lookup `fireSense_spreadPredict` uses too, instead of its own copy. The set it returns is now the labels of the cells (`unique()`, without `NA`): a category no cell has is no longer in it. Needs fireSenseUtils with `elfCellLabels()` (Depends-on PredictiveEcology/fireSenseUtils#244); the `reqdPkgs` floor is set after that merges.
