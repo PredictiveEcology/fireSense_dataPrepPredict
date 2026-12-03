@@ -1,7 +1,7 @@
 ---
 title: "fireSense_dataPrepPredict Manual"
 subtitle: "v.1.1.0.9016"
-date: "Last updated: 2026-12-01"
+date: "Last updated: 2026-12-03"
 output:
   bookdown::html_document2:
     toc: true
@@ -441,7 +441,7 @@ Summary of user-visible parameters (Table \@ref(tab:moduleParams-fireSense-dataP
    <td style="text-align:left;"> latest </td>
    <td style="text-align:left;"> NA </td>
    <td style="text-align:left;"> NA </td>
-   <td style="text-align:left;"> As in `fireSense_dataPrepFit`: the SpreadFit ledger file in `spreadFitGoogleDriveFolder`; `"latest"` takes each ELF's newest fit this run can use, from any ledger file; a name (e.g. an experiment's) reads that file only. Read only in a run without `fireSense_dataPrepFit`. </td>
+   <td style="text-align:left;"> As in `fireSense_dataPrepFit`: the SpreadFit ledger file in `spreadFitGoogleDriveFolder`; `"latest"` takes each ELF's newest fit this run can use, from any ledger file; a name (e.g. an experiment's) reads that file only, unless it is missing or empty: this module never fits, so it then reads `"latest"` from the production folder. Read only in a run without `fireSense_dataPrepFit`. </td>
    <td style="text-align:left;"> TRUE </td>
   </tr>
   <tr>
@@ -607,7 +607,7 @@ Description of the module outputs (Table \@ref(tab:moduleOutputs-fireSense-dataP
   <tr>
    <td style="text-align:left;"> studyAreaWithSpreadParams </td>
    <td style="text-align:left;"> sf </td>
-   <td style="text-align:left;"> With `.ELFind`: the simulated ELF's row first, then the neighbours `blendNeighbourELFs` keeps; set by the covariate events, before `fireSense_spreadPredict` reads it. In a run without `fireSense_dataPrepFit` (prediction only), `.inputObjects` reads it from the SpreadFit ledger first: the rows whose polygons intersect `studyArea` (`fireSenseUtils::readSpreadFitLedger()`). </td>
+   <td style="text-align:left;"> With `.ELFind`: the simulated ELF's row first, then the neighbours `blendNeighbourELFs` keeps; set by the covariate events, before `fireSense_spreadPredict` reads it. In a run without `fireSense_dataPrepFit` (prediction only), `.inputObjects` reads it from the SpreadFit ledger first: the rows whose polygons intersect `studyArea` (`fireSenseUtils::readFitLedger()`). </td>
   </tr>
 </tbody>
 </table>
