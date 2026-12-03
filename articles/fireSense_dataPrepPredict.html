@@ -72,7 +72,7 @@
       <h1 data-toc-skip>fireSense_dataPrepPredict Manual</h1>
             <h3 data-toc-skip class="subtitle">v.1.1.0.9016</h3>
             
-            <h4 data-toc-skip class="date">Last updated: 2026-12-01</h4>
+            <h4 data-toc-skip class="date">Last updated: 2026-12-03</h4>
       
 
       <div class="hidden name"><code>fireSense_dataPrepPredict.Rmd</code></div>
@@ -1037,7 +1037,7 @@ NA
 NA
 </td>
 <td style="text-align:left;">
-As in <code>fireSense_dataPrepFit</code>: the SpreadFit ledger file in <code>spreadFitGoogleDriveFolder</code>; <code>"latest"</code> takes each ELF’s newest fit this run can use, from any ledger file; a name (e.g. an experiment’s) reads that file only. Read only in a run without <code>fireSense_dataPrepFit</code>.
+As in <code>fireSense_dataPrepFit</code>: the SpreadFit ledger file in <code>spreadFitGoogleDriveFolder</code>; <code>"latest"</code> takes each ELF’s newest fit this run can use, from any ledger file; a name (e.g. an experiment’s) reads that file only, unless it is missing or empty: this module never fits, so it then reads <code>"latest"</code> from the production folder. Read only in a run without <code>fireSense_dataPrepFit</code>.
 </td>
 <td style="text-align:left;">
 TRUE
@@ -1396,7 +1396,7 @@ studyAreaWithSpreadParams
 sf
 </td>
 <td style="text-align:left;">
-With <code>.ELFind</code>: the simulated ELF’s row first, then the neighbours <code>blendNeighbourELFs</code> keeps; set by the covariate events, before <code>fireSense_spreadPredict</code> reads it. In a run without <code>fireSense_dataPrepFit</code> (prediction only), <code>.inputObjects</code> reads it from the SpreadFit ledger first: the rows whose polygons intersect <code>studyArea</code> (<code><a href="https://rdrr.io/pkg/fireSenseUtils/man/readSpreadFitLedger.html" class="external-link">fireSenseUtils::readSpreadFitLedger()</a></code>).
+With <code>.ELFind</code>: the simulated ELF’s row first, then the neighbours <code>blendNeighbourELFs</code> keeps; set by the covariate events, before <code>fireSense_spreadPredict</code> reads it. In a run without <code>fireSense_dataPrepFit</code> (prediction only), <code>.inputObjects</code> reads it from the SpreadFit ledger first: the rows whose polygons intersect <code>studyArea</code> (<code><a href="https://rdrr.io/pkg/fireSenseUtils/man/readFitLedger.html" class="external-link">fireSenseUtils::readFitLedger()</a></code>).
 </td>
 </tr>
 </tbody>
