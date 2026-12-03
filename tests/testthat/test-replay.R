@@ -1,7 +1,7 @@
 ## A replay job (`replayFrom`) takes the spread-prediction inputs that do not depend on the spread parameters
 ## from a reference hindcast job (`replaySave = TRUE`), in place of building them.
 
-## a ledger-shaped row: list columns (a params table, a species table), as readSpreadFitLedger() returns
+## a ledger-shaped row: list columns (a params table, a species table), as readFitLedger() returns
 ledgerRow <- function() {
   poly <- terra::as.polygons(terra::ext(0, 500, 0, 500), crs = toyCRSp)
   sfRow <- sf::st_as_sf(poly)
